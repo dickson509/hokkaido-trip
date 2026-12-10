@@ -908,6 +908,71 @@ h1{
   color:var(--star);
   border-color:var(--border-strong);
 }
+/* v25：天氣資料一行四格打橫顯示 */
+.wx-main{
+  flex-direction:row;
+  align-items:stretch;
+  justify-content:center;
+  gap:6px;
+  padding:18px 0 16px;
+}
+.wx-metrics{
+  flex-direction:row;
+  align-items:stretch;
+  flex:3 1 0;
+  min-width:0;
+  width:auto;
+  margin-top:0;
+  gap:6px;
+}
+.wx-cell{
+  flex:1 1 0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:12px 2px 10px;
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:12px;
+  text-align:center;
+}
+.wx-bubble{
+  width:auto;
+  height:auto;
+  border-radius:12px;
+  box-shadow:none;
+}
+.wx-bubble[data-mood]{box-shadow:none}
+.wx-emoji,.wx-cell-icon{
+  font-size:1.75rem;
+  line-height:1;
+}
+.wx-desc{
+  margin:0;
+  font-size:.9375rem;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.wx-card[data-state="error"] .wx-desc{white-space:normal}
+.wx-cell-val{
+  font-size:.9375rem;
+  font-weight:800;
+  line-height:1.3;
+  color:var(--ice-light);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.wx-temps{
+  font-size:inherit;
+  letter-spacing:0;
+}
+.wx-tsep{
+  font-size:.875rem;
+  margin:0 1px;
+}
 .day-pic{flex:none;width:82px;height:62px}
 
 .timeline{
@@ -2611,20 +2676,17 @@ footer a:active{opacity:.8;transform:scale(.97)}
         </select>
       </div>
       <div class="wx-main" aria-live="polite">
-        <div class="wx-bubble" data-wx-bubble data-mood="loading">
+        <div class="wx-cell wx-bubble" data-wx-bubble data-mood="loading">
           <span class="wx-emoji" data-wx-emoji aria-hidden="true">⏳</span>
+          <span class="wx-desc" data-wx-desc>載入中…</span>
         </div>
-        <p class="wx-desc" data-wx-desc>載入中…</p>
         <div class="wx-metrics" data-wx-metrics hidden>
-          <div class="wx-temps" data-wx-temps aria-label="最高 暫無資料，最低 暫無資料">
-            <span class="wx-tmax" data-wx-max>–</span>
-            <span class="wx-tsep" aria-hidden="true">/</span>
-            <span class="wx-tmin" data-wx-min>–</span>
+          <div class="wx-cell wx-temps" data-wx-temps aria-label="最高 暫無資料，最低 暫無資料">
+            <span class="wx-cell-icon" aria-hidden="true">🌡️</span>
+            <span class="wx-cell-val"><span class="wx-tmax" data-wx-max>–</span><span class="wx-tsep" aria-hidden="true">/</span><span class="wx-tmin" data-wx-min>–</span></span>
           </div>
-          <div class="wx-pills">
-            <span class="wx-pill" data-wx-pop-pill aria-label="降水機率 暫無資料"><span aria-hidden="true">☔</span><span data-wx-pop>–</span></span>
-            <span class="wx-pill" data-wx-snow-pill aria-label="預計降雪 暫無資料"><span aria-hidden="true">❄️</span><span data-wx-snow>–</span></span>
-          </div>
+          <div class="wx-cell" data-wx-pop-pill aria-label="降水機率 暫無資料"><span class="wx-cell-icon" aria-hidden="true">☔</span><span class="wx-cell-val" data-wx-pop>–</span></div>
+          <div class="wx-cell" data-wx-snow-pill aria-label="預計降雪 暫無資料"><span class="wx-cell-icon" aria-hidden="true">❄️</span><span class="wx-cell-val" data-wx-snow>–</span></div>
         </div>
       </div>
       <div class="wx-foot">
